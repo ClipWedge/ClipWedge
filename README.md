@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="assets/ClipWedge-icon-1024.png" width="128" alt="ClipWedge icon">
+</p>
 
 <p align="center"><b>Type your clipboard into any console.</b><br>
 A macOS menu bar app that types out your clipboard as keystrokes, for the places where paste doesn't work.</p>
@@ -125,5 +128,7 @@ ClipWedge often handles passwords, so:
 
 Because it can type into any app, only grant Accessibility access to builds you trust.
 
+## License
 
+ClipWedge is released under the [MIT License](LICENSE).
 
