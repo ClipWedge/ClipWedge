@@ -37,7 +37,7 @@ Inspired by [ClickPaste](https://github.com/Collective-Software/ClickPaste) for 
 
 ### Download
  
-1. Download the latest `ClipWedge-x.y.z.dmg` from [Releases](https://github.com/ClipWedge/clipwedge/releases).
+1. Download the latest `ClipWedge-x.y.z.dmg` from [Releases](https://github.com/ClipWedge/ClipWedge/releases).
 2. Open it and drag **ClipWedge** into **Applications**.
 3. Launch ClipWedge from Applications, then follow [Setup](#setup).
  
@@ -47,7 +47,7 @@ Releases are signed with a Developer ID and notarized by Apple, so they open wit
 
 ```sh
 git clone https://github.com/ClipWedge/ClipWedge.git
-cd clipwedge
+cd ClipWedge
 open ClipWedge.xcodeproj
 ```
 
