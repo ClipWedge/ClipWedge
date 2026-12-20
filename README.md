@@ -106,14 +106,14 @@ Open **Settings…** from the menu bar icon.
 | The start of each new line is missing | Raise **Delay after each line break** to 400–500 ms. |
 | Wrong symbols, e.g. `1` instead of `!` | Make sure your Mac's keyboard layout matches the remote machine's layout. |
 | Emoji or accented letters are missing | See [Known limitations](#known-limitations). |
-| The hotkey does nothing | Another app may already use ⌃⌥⌘V. Quit that app or change the shortcut in `PasteController.swift`. |
+| The hotkey does nothing | Another app may already use ⌃⌘V. Quit that app or change the shortcut in `PasteController.swift`. |
 
 ## Known limitations
 
 - **Characters with no key on your layout:** characters that no single key (with or without Shift) produces on your current layout, such as emoji or many accented letters, are sent as Unicode text instead. Plain VNC servers often accept them, but QEMU/Proxmox consoles usually drop them.
 - **Keyboard layout:** key codes are worked out from your Mac's active keyboard layout and are interpreted using the remote machine's layout. Both should match. US layouts work best.
 - **No App Sandbox:** the App Sandbox is disabled because a sandboxed app can't send keyboard events to other apps, so ClipWedge can't be distributed through the Mac App Store.
-- **Fixed hotkey:** ⌃⌥⌘V can only be changed by editing `PasteController.swift`.
+- **Fixed hotkey:** ⌃⌘V can only be changed by editing `PasteController.swift`.
 
 ## Project structure
 
