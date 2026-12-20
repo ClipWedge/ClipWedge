@@ -35,6 +35,14 @@ Inspired by [ClickPaste](https://github.com/Collective-Software/ClickPaste) for 
 
 ## Installation
 
+### Download
+ 
+1. Download the latest `ClipWedge-x.y.z.dmg` from [Releases](https://github.com/ClipWedge/clipwedge/releases).
+2. Open it and drag **ClipWedge** into **Applications**.
+3. Launch ClipWedge from Applications, then follow [Setup](#setup).
+ 
+Releases are signed with a Developer ID and notarized by Apple, so they open without security warnings. Each release lists a SHA-256 checksum for the DMG if you want to verify your download.
+
 **Build from source:**
 
 ```sh
