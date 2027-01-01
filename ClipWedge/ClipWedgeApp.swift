@@ -13,7 +13,12 @@ struct ClipWedgeApp: App {
         MenuBarExtra {
             ContentView(controller: controller)
         } label: {
-            Image("MenuBarIcon")
+            // Show the custom icon when idle, and a state symbol while armed or typing.
+            if controller.status == .idle {
+                Image("MenuBarIcon")
+            } else {
+                Image(systemName: controller.statusSymbol)
+            }
         }
 
         Settings {
