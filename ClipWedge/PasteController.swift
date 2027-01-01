@@ -27,7 +27,11 @@ final class PasteController {
 
     private(set) var status: Status = .idle
 
+    /// Stored (rather than computed) so SwiftUI is notified when permission is granted.
+    private(set) var isTrusted = AXIsProcessTrusted()
+
     private var typingTask: Task<Void, Never>?
+    private var trustPollTask: Task<Void, Never>?
     private var clickMonitor: Any?
     private var escapeMonitor: Any?
     private let hotKey = GlobalHotKey()
@@ -45,6 +49,7 @@ final class PasteController {
         hotKey.register(keyCode: kVK_ANSI_V, modifiers: controlKey | cmdKey) { [weak self] in
             self?.typeClipboardNow()
         }
+        watchForTrust()
     }
 
     var statusSymbol: String {
@@ -55,9 +60,8 @@ final class PasteController {
         }
     }
 
-    var isTrusted: Bool { AXIsProcessTrusted() }
-
     func requestAccessibility() {
+        watchForTrust()
         // This registers the app in the Accessibility list, but macOS shows the
         // prompt only once per app, so later calls silently do nothing.
         let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
@@ -102,11 +106,30 @@ final class PasteController {
     // MARK: - Private
 
     private func ensureReady() -> Bool {
+        // Re-check here too, in case permission was revoked while the app was running.
+        isTrusted = AXIsProcessTrusted()
         if !isTrusted {
             requestAccessibility()
             return false
         }
         return true
+    }
+
+    /// macOS doesn't notify apps when Accessibility permission is granted, so poll
+    /// until it is. The check is cheap, and polling stops as soon as access is granted.
+    private func watchForTrust() {
+        guard trustPollTask == nil, !isTrusted else { return }
+        trustPollTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1))
+                guard let self else { return }
+                if AXIsProcessTrusted() {
+                    self.isTrusted = true
+                    self.trustPollTask = nil
+                    return
+                }
+            }
+        }
     }
 
     private func startTyping(after delay: Duration) {
